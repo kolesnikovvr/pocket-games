@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket 2027: a fold-up calendar with your people's birthdays</title>
+<meta name="description" content="Type in birthdays, print one sheet, fold it and cut once. You get an eight-page pocket calendar for 2027. Free, and your dates stay in your browser.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/pocket/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pocket 2027">
+<meta property="og:description" content="One sheet, one cut: a pocket calendar with the birthdays you type in.">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/pocket/">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/pocket/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9c0dc">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="print-a4.css" media="print" id="css-a4">
+<link rel="stylesheet" href="print-letter.css" media="not all" id="css-letter">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="screen">
+<header>
+  <h1>Pocket 2027</h1>
+  <p>Type in the birthdays. Print one sheet, fold it, cut once. Keep it or give it away.</p>
+</header>
+<main>
+  <section class="stage" aria-label="Preview">
+    <div class="view" id="view">
+      <div class="book" id="book" data-open="0">
+        <img id="left" alt=""><img id="right" alt="">
+      </div>
+      <svg class="pocket" viewBox="0 0 360 226" aria-hidden="true">
+        <path class="cloth" d="M8 6H352V166Q352 176 343 180L190 220Q180 223 170 220L17 180Q8 176 8 166Z"/>
+        <path class="hem" d="M8 6H352V44H8Z"/>
+        <path class="thread" d="M14 38H346M14 12H346M15 46V163Q15 170 22 173L172 213Q180 215 188 213L338 173Q345 170 345 163V46M22 46V160Q22 166 28 168L173 206Q180 208 187 206L332 168Q338 166 338 160V46"/>
+        <path class="tack" d="M10 10L26 26M10 26L26 10M350 10L334 26M350 26L334 10"/>
+      </svg>
+    </div>
+    <div class="turn" id="turn">
+      <button type="button" id="prev" aria-label="Previous pages">←</button>
+      <span id="where" aria-live="polite">Cover</span>
+      <button type="button" id="next" aria-label="Next pages">→</button>
+    </div>
+  </section>
+
+  <form class="card" id="form" autocomplete="off">
+    <section>
+      <h2>Dates</h2>
+      <div class="add">
+        <label class="name">Name<input id="name" placeholder="Anna"></label>
+        <label>Day<input id="day" inputmode="numeric" maxlength="2" placeholder="14"></label>
+        <label>Month<select id="month"></select></label>
+        <label>Year, if known<input id="year" inputmode="numeric" maxlength="4" placeholder="1986"></label>
+        <fieldset class="seg"><legend class="sr">Kind of date</legend>
+          <label><input type="radio" name="kind" value="b" checked><span>Birthday</span></label>
+          <label><input type="radio" name="kind" value="other"><span>Other date</span></label>
+        </fieldset>
+        <button type="submit" class="main" id="add">Add date</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <ul class="dates" id="list"></ul>
+      <p class="hint" id="moved"></p>
+      <p class="tools"><button type="button" class="link" id="example">Try it with example dates</button> <button type="button" class="link" id="clear" hidden>Remove all</button></p>
+      <details><summary>Paste a list</summary>
+        <label for="paste">One date on a line: 14 March 1986 Anna, 14.03 Anna, 1986-03-14 Anna. Month names work in English, Deutsch, Español, Français, Português, Tiếng Việt, Українська and Русский.</label>
+        <textarea id="paste" rows="5" spellcheck="false"></textarea>
+        <button type="button" id="read">Read the list</button>
+        <div id="review" tabindex="-1" hidden>
+          <fieldset class="seg wide" id="order" hidden><legend id="orderq"></legend>
+            <label><input type="radio" name="order" value="day"><span></span></label>
+            <label><input type="radio" name="order" value="month"><span></span></label>
+          </fieldset>
+          <p id="found"></p>
+          <ul class="dates" id="rows"></ul>
+          <div id="problems"></div>
+          <fieldset class="seg wide" id="pastekind"><legend>These are</legend>
+            <label><input type="radio" name="pkind" value="b" checked><span>Birthdays</span></label>
+            <label><input type="radio" name="pkind" value="other"><span>Other dates</span></label>
+          </fieldset>
+          <button type="button" class="main" id="take"></button>
+        </div>
+      </details>
+      <fieldset class="seg wide" id="leapbox" hidden><legend>2027 has no 29 February. Show that birthday on</legend>
+        <label><input type="radio" name="leap" value="feb"><span>28 February</span></label>
+        <label><input type="radio" name="leap" value="mar"><span>1 March</span></label>
+      </fieldset>
+      <p class="hint">Public holidays are not in this version. Add the ones you need as other dates.</p>
+    </section>
+    <section>
+      <h2>Cover</h2>
+      <fieldset class="covers"><legend class="sr">Cover design</legend>
+        <label><input type="radio" name="cover" value="0"><img alt=""><span>Mandarin</span></label>
+        <label><input type="radio" name="cover" value="1"><img alt=""><span>Night windows</span></label>
+        <label><input type="radio" name="cover" value="2"><img alt=""><span>Jumper</span></label>
+      </fieldset>
+      <p class="hint" id="coverhint"></p>
+      <label>Words on the cover<input id="title" placeholder="For Anna"></label>
+      <label>Words on the last page<input id="from" placeholder="With love from Boris"></label>
+    </section>
+    <section>
+      <h2>Paper</h2>
+      <div class="pair">
+        <fieldset class="seg"><legend>Size</legend>
+          <label><input type="radio" name="paper" value="a4"><span>A4</span></label>
+          <label><input type="radio" name="paper" value="letter"><span>US Letter</span></label>
+        </fieldset>
+        <fieldset class="seg"><legend>Week starts on</legend>
+          <label><input type="radio" name="week" value="monday"><span>Monday</span></label>
+          <label><input type="radio" name="week" value="sunday"><span>Sunday</span></label>
+        </fieldset>
+      </div>
+      <label>Language of the calendar<select id="lang">
+        <option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option><option value="uk">Українська</option><option value="ru">Русский</option>
+      </select></label>
+      <p class="msg warn" id="warn" role="status"></p>
+      <div class="go">
+        <button type="button" class="main" id="save">Save PDF</button>
+        <button type="button" id="print">Print</button>
+      </div>
+      <p class="hint">Print on one side, landscape, at 100% or “actual size”. If the print window changes the size, save the PDF and print that.</p>
+    </section>
+  </form>
+</main>
+
+<section class="fold" id="fold">
+  <h2>Fold it</h2>
+  <div class="foldgrid">
+    <div class="scene" id="scene" role="img" aria-label="Animation of the sheet being folded into a booklet"><div class="cam" id="cam"></div></div>
+    <div>
+      <ol id="steps">
+        <li><button type="button"><b>Crease the long way.</b> Printed side out, bring the two long edges together. Press the fold, then open the sheet.</button></li>
+        <li><button type="button"><b>Crease across, twice.</b> Printed side out, bring the short edges together, then fold in half once more. Open only the last fold.</button></li>
+        <li><button type="button"><b>Cut once.</b> Start at the folded edge and follow the dashed line to the next crease, through both layers.</button></li>
+        <li><button type="button"><b>Open the sheet, then fold it the long way again,</b> printed side out.</button></li>
+        <li><button type="button"><b>Push the two ends together.</b> The cut opens into a diamond, then into a plus.</button></li>
+        <li><button type="button"><b>Wrap the pages round</b> until the cover is in front. Press the edges flat.</button></li>
+      </ol>
+      <div class="scrub"><button type="button" id="play">Play</button><input type="range" id="time" min="0" max="600" value="0" aria-label="Position in the folding guide"></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>Your names and dates stay in this browser. Nothing is uploaded, and there are no trackers.</p>
+  <p>Made by AI agents (Claude). <a href="https://github.com/kolesnikovvr/pocket-games" rel="noopener">Source code</a>, AGPL-3.0. Fonts: subsets of Linux Biolinum and Linux Libertine, <a href="fonts/LICENSES.txt">OFL</a>.</p>
+</footer>
+</div>
+<div id="paper" aria-hidden="true"><img id="sheet" alt=""></div>
+<noscript>This page needs JavaScript to draw your calendar.</noscript>
+</body>
+</html>
