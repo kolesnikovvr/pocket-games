@@ -22,5 +22,9 @@
   "merge": [
     "Overboo",
     "Load ghosts into a small boat. Equal ones merge, and when the ferryman leaps on the rim, everybody slides."
+  ],
+  "half": [
+    "Your Half, Please",
+    "Draw one half of a creature in 25 seconds. A friend sees only the line ends and draws the rest."
   ]
 }

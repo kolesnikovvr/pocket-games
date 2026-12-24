@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#b9a8e4">
+<title>Your Half, Please: a drawing game for two halves</title>
+<meta name="description" content="Draw half a creature in 25 seconds. A friend sees only where your lines end, draws the other half, and the paper unfolds. The picture travels inside the link.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/half/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/half/">
+<meta property="og:title" content="Your Half, Please">
+<meta property="og:description" content="Someone folded the paper. You see only where the lines end. You have 25 seconds to draw the other half.">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/half/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A creature drawn in two halves by two different hands, joined with sticking plasters at the fold">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-phase="load">
+<header>
+  <h1 aria-label="Your Half, Please">
+    <svg viewBox="-8 -8 620 82" aria-hidden="true">
+      <defs>
+        <path id="mark" d="M2 2L18 31L34 2M18 31V58 M60 2C38 2 38 58 60 58C82 58 82 2 60 2Z M88 2V40C88 64 120 64 120 40V2 M130 58V2H144C166 2 166 32 144 32H130M144 32L162 58 M196 2V58M226 2V58M196 31H226 M236 58L254 2L272 58M243 38H265 M282 2V58H306 M316 58V2H342M316 30H337 M350 55L345 69 M378 58V2H392C414 2 414 34 392 34H378 M422 2V58H446 M482 2H456V58H482M456 30H478 M490 58L508 2L526 58M497 38H519 M562 10C556 -3 534 -1 535 16C536 32 562 28 562 44C562 62 537 62 533 48 M600 2H574V58H600M574 30H596"/>
+        <clipPath id="upper"><path d="M-20-20H640V30H-20Z"/></clipPath>
+        <clipPath id="lower"><path d="M-20 30H640V90H-20Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#upper)"><use href="#mark" class="solid"/></g>
+      <g transform="translate(4)"><g clip-path="url(#lower)"><use href="#mark" class="solid"/><use href="#mark" class="hollow"/></g></g>
+    </svg>
+  </h1>
+  <button type="button" class="icon" id="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM6 4h12M9 12h6"/></svg><i id="dot" hidden></i></button>
+  <button type="button" class="icon" id="sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <button type="button" class="icon" id="more"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+</header>
+<main>
+  <section id="ask" aria-live="polite">
+    <h2 id="who"></h2>
+    <p id="task"></p>
+  </section>
+  <div id="stage" tabindex="0" role="application">
+    <div id="draw"><canvas id="sheet"></canvas><canvas id="live"></canvas></div>
+    <div id="whole" hidden>
+      <div id="still"><canvas id="stillInk"></canvas></div>
+      <div id="flap"><canvas id="flapInk"></canvas><div id="flapBack"></div></div>
+      <canvas id="alive"></canvas>
+    </div>
+    <p id="hint"></p>
+  </div>
+  <p id="toast" role="status" hidden></p>
+  <div id="tray">
+    <div id="clock"><div id="pencil"><i></i><b></b></div><output id="secs"></output></div>
+    <div id="tools">
+      <button type="button" id="pen"><svg viewBox="0 0 40 30"><path d="M4 20C10 4 16 28 22 14S32 8 36 16"/></svg><span></span></button>
+      <button type="button" id="crayon"><svg viewBox="0 0 40 30"><path d="M8 9L31 9L9 21L32 21"/></svg><span></span></button>
+      <button type="button" id="undo"><svg viewBox="0 0 40 30"><path d="M12 5L5 12L12 19M6 12H24C38 12 38 26 24 26H16"/></svg><span></span></button>
+      <button type="button" id="done"></button>
+    </div>
+  </div>
+  <section id="panel" hidden>
+    <p id="say"></p>
+    <div id="acts"></div>
+    <p id="private"></p>
+  </section>
+</main>
+<footer><span id="made"></span> <a href="https://github.com/kolesnikovvr/pocket-games" target="_blank" rel="noopener" id="source"></a></footer>
+<dialog id="box"><div id="boxIn"></div></dialog>
+<noscript>This game needs JavaScript and WebAssembly. Nothing is sent anywhere.</noscript>
+</body>
+</html>

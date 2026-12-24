@@ -1,0 +1,150 @@
+s|A horse|has just been elected mayor|is standing in a cold river
+s|A sausage dog|is reading the small print|is still in another room
+s|A cow|has discovered jazz|has not
+s|A crocodile|is at the dentist|is on a skateboard
+s|A cat|is pretending it did nothing|clearly did something
+s|A snail|is late for a train|has moved out of the shell
+s|A giraffe|is wearing one very long scarf|has knitted knees
+s|A dragon|is blowing out birthday candles|is sitting on the cake
+s|A pigeon|is a detective|is stuck in a paper cup
+s|A pig|has perfume behind its ears|has been in the mud
+s|A bus|is smiling at passengers|is running on legs
+s|A shark|is wearing swimming goggles|is wearing armbands
+s|An elephant|is afraid of something small|is carrying the something small
+s|A goose|is shouting at a cloud|is laying a square egg
+s|A camel|is drinking through a straw|has furniture between its humps
+s|A lobster|is playing the violin|is wrapped in newspaper
+s|A hedgehog|is asking for a hug|is covered in lost socks
+s|A teapot|has a very long nose|is boiling with rage
+s|A submarine|has spotted a mermaid|has sprung a leak
+s|A tortoise|is wearing a racing helmet|has a rocket strapped on
+s|A whale|is singing opera|is being used as an island
+s|A mouse|is stealing a whole cheese|is stuck in the hole
+s|A unicorn|is using its horn as a toast rack|has a tail made of noodles
+s|A fox|is disguised as a hen|has forgotten the disguise
+s|A zebra|has stripes going the wrong way|has run out of stripes
+s|A kangaroo|is boxing its own shadow|has a cat in the wrong pocket
+s|A caterpillar|is trying on shoes|still has forty shoes to go
+s|A steam train|is out of breath|has picked up a sheep
+s|A bicycle|has the face of a bored aunt|has square wheels
+s|A donkey|knows a terrible secret|is trying to leave
+s|A peacock|is checking a mirror|has a tail full of eyes, all asleep
+s|A rhinoceros|has a balloon on its horn|is wearing a tutu
+s|A squirrel|has an entire picnic in its cheeks|has a tail bigger than the tree
+s|A plane|is yawning|is flapping
+s|A bull|is arranging flowers|has already broken the vase
+s|A stegosaurus|is wearing reading glasses|has laundry drying on its spikes
+s|A swan|is very elegant|is paddling in panic
+s|A badger|is guarding a cake|is wearing pyjamas
+s|A fish|is holding an umbrella|is growing legs
+s|A fire engine|is afraid of candles|is full of kittens
+s|A sheep|is counting people|has been knitted into a jumper
+s|A walrus|is brushing its tusks|is squeezed into a bathtub
+s|A flying carpet|has a steering wheel|is being vacuumed
+s|A beetle|is lifting a sofa|is wearing a cape
+s|A parrot|is on the phone|has dropped every feather
+s|A centaur|is an accountant|is a small pony
+s|A sofa|has teeth|has swallowed a remote control
+s|An anteater|is slurping spaghetti|is being bitten by ants
+s|A lion|has had a very bad haircut|is being brushed by a mouse
+s|A bee|is wearing boxing gloves|has a corkscrew for a sting
+s|A rocket|is afraid of heights|is tied to the ground
+s|A crab|is taking a selfie|is walking the other way
+s|A worm|believes it is a snake|is being pulled by a bird
+s|An ice cream van|is melting|is being chased by children
+s|A hippo|is hiding behind a leaf|is not hidden at all
+s|A lizard|is catching a doughnut with its tongue|has left its tail behind
+s|A knight's horse|has more armour than the knight|has no armour at all
+s|A violin|is weeping|is being played by a cat
+s|A reindeer|has a light bulb for a nose|is pulling a fridge
+s|A sleeping bear|is dreaming of salmon|is somebody's pillow
+s|A postman's van|is being licked by a dog|has letters pouring out
+s|A chameleon|is tartan|is the colour of wallpaper
+s|A pelican|has a goldfish bowl in its beak|is wearing a parachute
+s|A two-person horse costume|is having a wonderful time|wants to go home
+s|A crane|has picked up the moon|has a nest on it
+s|A poodle|has hair like a cathedral|has been shaved into a face
+s|A mole|is following a map|is coming up in the wrong garden
+s|A sea serpent|is saying hello|is still two miles away
+s|A shopping trolley|is steering left|insists on going right
+s|A penguin|is sliding on its tummy|has skis on
+s|A frog|is about to jump|has already jumped
+s|A piano|has crooked teeth|is on fire, a little
+s|A bat|is wearing pyjamas|is hanging from a chandelier
+s|A robot dog|has found a bone|is plugged into the wall
+s|A mammoth|is sweating|is frozen in a block of ice
+s|A canoe|has a duck for a captain|is being nibbled by a beaver
+t|A wizard|has a bird's nest in its beard|is wearing beach shorts
+t|A mermaid|is wearing a snorkel|has fallen asleep in a bucket
+t|A king|has a teapot for a crown|has lost its trousers
+t|An opera singer|has broken a window with one note|is standing on a squeaky toy
+t|A chef|is wearing a cake as a hat|is ankle-deep in soup
+t|A robot|has a toaster for a head|has one wheel and one slipper
+t|An octopus|is a waiter with too many plates|is wearing eight different socks
+t|A snowman|is sunbathing|is already a puddle
+t|A lighthouse|has a face and a cold|is wearing wellington boots
+t|A vampire|is eating a tomato sandwich|is wearing bunny slippers
+t|A ballerina|has the head of a bulldog|is dancing on a pie
+t|An astronaut|is eating soup in a helmet|is tangled in the garden hose
+t|A pirate|has a parrot with its own parrot|has two wooden legs and a wooden foot
+t|A ghost|is scared of you|is standing on tiptoe
+t|A judge|has a wig made of sheep|is on a pogo stick
+t|A cactus|wants a cuddle|is in a very fancy shoe
+t|A grandmother|is lifting weights|is riding a motorbike
+t|A scarecrow|is friends with every crow|is made of carrots
+t|A librarian|is shushing a volcano|is standing on forty books
+t|A chicken|is wearing a wedding veil|has the legs of a footballer
+t|A Viking|has knitting needles for horns|is wearing frilly socks
+t|A tree|is gossiping with an owl|is tiptoeing away on its roots
+t|A genie|has only two wishes left|is stuck in the lamp
+t|A policeman|has a siren on its head|is roller skating
+t|A yeti|has just washed its hair|is wearing flip-flops
+t|A bride|has a bouquet of fish|is wearing football boots
+t|A scientist|has an idea so big it hurts|is slowly turning into a newt
+t|A bear|is balancing a jar of honey|is in a ballet class
+t|A statue|has a pigeon problem|needs a wee
+t|A cyclops|is wearing one enormous contact lens|has one enormous foot
+t|An alien|is wearing a tourist hat|is standing in something a dog left
+t|A clown|is doing its taxes|has shoes longer than the street
+t|A knight|has a sandwich inside its helmet|has rusted solid
+t|A baby|has a magnificent moustache|is wearing business shoes
+t|A witch|has a satellite dish on its hat|is riding a vacuum cleaner
+t|A frog prince|has been kissed too many times|still has tadpole trousers
+t|An angel|has a crooked halo and gum|is standing on a cloud with a hole
+t|A gorilla|is threading a needle|is wearing a kilt
+t|A tooth fairy|has a sack of dentures|has a tooth on each foot
+t|A lamp|is wearing sunglasses|has a dancer's legs
+t|A cowboy|has a hat too big for the room|is riding a chicken
+t|A mummy|is unravelling|is being unravelled by a kitten
+t|A farmer|has a turnip for a nose|is stuck in a scarecrow's trousers
+t|A flamingo|is learning to whistle|has forgotten which leg
+t|A burglar|has stolen a grandfather clock|is wearing very loud shoes
+t|A tall building|is sneezing|has a doormat and big feet
+t|A diver|has a goldfish inside the helmet|is wearing high heels
+t|A queen bee|is giving a speech|is on a very small throne
+t|A strongman|is lifting a feather|has the thinnest legs in town
+t|A moon goddess|has a cow jumping over it|is wearing gardening boots
+t|A plumber|has a tap for a nose|is standing in a puddle of its own making
+t|A minotaur|is asking for directions|is wearing bicycle shorts
+t|A hat stand|has met a handsome coat|is walking the dog
+t|A rabbit|is pulling a magician out of a hat|is on springs
+t|A conductor|is conducting lightning|is being chewed by a trombone
+t|A carrot|has very serious eyebrows|is wearing tights
+t|A gardener|is being hugged by a plant|has grown roots
+t|A teacher|has chalk up its nose|is standing in the corner
+t|A bottle of ketchup|is about to sneeze|is stuck, as always
+t|A mountain|is wearing a woolly hat|has cold feet
+t|A tennis champion|is smiling with a ball in its mouth|is wrapped in the net
+t|A sphinx|has forgotten the riddle|is a sandcastle
+t|A weather presenter|is being rained on|is up to the knees in snow
+t|A very old wizard|has a beard with a door in it|is the end of the beard
+t|A jellyfish|is wearing a chandelier|is untangling its legs
+t|A best man|has a speech one mile long|is standing on the bride's dress
+t|A garden gnome|is fishing in a teacup|is standing on a very proud snail
+t|A barber|has given itself the haircut|is knee-deep in hair
+t|A sleepwalker|is holding a candle and a fish|is about to step on a brick
+t|A cuckoo clock|has a very angry cuckoo|has feet for weights
+t|A stack of pancakes|has a hat of butter|is running away from a fork
+t|A bodyguard|is wearing three pairs of sunglasses|is on a child's scooter
+t|A sunflower|is sunburnt|is in a boot
+t|A dinner guest|is wearing the lampshade|is under the table

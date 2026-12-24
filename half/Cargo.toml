@@ -1,0 +1,18 @@
+[package]
+name = "your-half-please"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "A drawing game for two: each draws one half, the link carries the picture"
+publish = false
+
+[lib]
+name = "your_half"
+crate-type = ["rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
