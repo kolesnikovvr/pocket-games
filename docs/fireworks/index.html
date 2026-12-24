@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#071230">
+<meta name="color-scheme" content="dark">
+<title>Skyful: fireworks you play and send</title>
+<meta name="description" content="Tap the night sky to play fireworks like an instrument. The sparks write your message at the end. Send the whole show as a link, no account needed.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/fireworks/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/fireworks/">
+<meta property="og:title" content="A sky full of fireworks">
+<meta property="og:description" content="Open it in the dark, with sound. Then make one of your own.">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/fireworks/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fireworks over a lake at night, with a message written in sparks">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-mode="load">
+<canvas id="sky" tabindex="0" role="application"></canvas>
+<div id="sight" hidden></div>
+<header>
+  <h1>Skyful</h1>
+  <button type="button" id="calm" class="round" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+  <button type="button" id="sound" class="round" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="wave" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="cross" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <button type="button" id="info" class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6"/><circle cx="12" cy="7.300" r=".6"/><circle cx="12" cy="12" r="9"/></svg></button>
+  <button type="button" id="leave" class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</header>
+<p id="hint" role="status"></p>
+
+<section id="dock">
+  <div class="cord"><canvas id="fuse" role="img"></canvas></div>
+  <div id="shells" class="row" role="group"></div>
+  <div id="colors" class="row" role="group"></div>
+  <div class="row acts">
+    <button type="button" id="play" class="quiet"></button>
+    <button type="button" id="undo" class="quiet"></button>
+    <button type="button" id="ready" class="quiet"></button>
+    <button type="button" id="write" class="main"></button>
+  </div>
+  <footer><span data-t="made"></span> · <a href="https://github.com/kolesnikovvr/pocket-games" rel="noopener" target="_blank" data-t="source"></a></footer>
+</section>
+
+<section id="card" hidden>
+  <p id="cardTop"></p>
+  <h2 id="cardTitle"></h2>
+  <p id="cardClock" hidden></p>
+  <p id="cardNote"></p>
+  <div id="cardActs"></div>
+  <div id="cardFlash" hidden><span data-t="flashing"></span><button type="button" id="cardCalm" role="switch" aria-checked="false"><i></i><span data-t="gentle"></span></button></div>
+</section>
+
+<dialog id="sendBox" aria-labelledby="sendTitle">
+  <form method="dialog">
+    <h2 id="sendTitle" data-t="sendTitle"></h2>
+    <label><span data-t="msg"></span><output id="msgRoom"></output><input id="msg" autocomplete="off" maxlength="400" enterkeyhint="done"></label>
+    <label><span data-t="from"></span><output id="fromRoom"></output><input id="from" autocomplete="off" maxlength="400" enterkeyhint="done"></label>
+    <label class="check" id="midRow"><input type="checkbox" id="midnight"><span data-t="midnight"></span></label>
+    <p class="plain" data-t="open"></p>
+    <label><span data-t="link"></span><input id="link" readonly></label>
+    <div class="acts">
+      <button type="button" id="copy" class="main"></button>
+      <button type="button" id="share" class="main second" data-t="share"></button>
+    </div>
+    <div class="acts">
+      <button type="button" id="preview" class="quiet" data-t="preview"></button>
+      <button class="quiet" data-t="close"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="readyBox" aria-labelledby="readyTitle">
+  <form method="dialog">
+    <h2 id="readyTitle" data-t="readyTitle"></h2>
+    <p data-t="readyNote"></p>
+    <div id="readyList"></div>
+    <div class="acts"><button type="button" id="fresh" class="quiet" data-t="fresh"></button><button class="quiet" data-t="close"></button></div>
+  </form>
+</dialog>
+
+<dialog id="aboutBox" aria-label="Skyful">
+  <form method="dialog">
+    <h2>Skyful</h2>
+    <p data-t="aboutText"></p><p data-t="open"></p><p data-t="bright"></p><p data-t="store"></p>
+    <p><span data-t="made"></span>. AGPL-3.0. <a href="https://github.com/kolesnikovvr/pocket-games" rel="noopener" target="_blank" data-t="source"></a></p>
+    <div class="acts"><button class="quiet" data-t="close"></button></div>
+  </form>
+</dialog>
+<noscript>Skyful needs JavaScript to draw the fireworks.</noscript>
+</body>
+</html>

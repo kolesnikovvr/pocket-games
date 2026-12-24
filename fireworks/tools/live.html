@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>The page on a hand-driven clock (development)</title>
+<script type="module">
+// Loads the real page, but time stands still until tick(seconds) is called. Works in a hidden tab.
+// ?date=2026-12-31T23:59:40 sets the clock of the page.
+const page = await (await fetch('../docs/index.html')).text();
+const shim = `<base href="${new URL('../docs/', location.href)}"><script>
+(() => { let now = 1000, q = [], id = 0; const D = Date, set = new URLSearchParams(location.search).get('date'), start = set ? new D(set).getTime() : D.now();
+if (location.search.includes('flat')) { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, o) { return k === 'webgl2' ? null : g.call(this, k, o); }; }
+if (location.search.includes('nostore')) Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
+const lang = new URLSearchParams(location.search).get('lang'); if (lang) Object.defineProperty(navigator, 'languages', { value: [lang] });
+performance.now = () => now; window.requestAnimationFrame = (f) => { q.push(f); return ++id; };
+window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(start + now); } static now() { return start + now; } };
+window.tick = (s) => { for (let i = Math.round(s * 60); i > 0; i--) { now += 1000 / 60; const r = q; q = []; for (const f of r) f(now); } return document.body.dataset.mode; };
+window.problems = []; addEventListener('error', (e) => problems.push(e.message)); addEventListener('unhandledrejection', (e) => problems.push(String(e.reason))); })();
+<\/script>`;
+document.open(); document.write(page.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, '').replace('<head>', '<head>' + shim).replace('</head>', '<style>*{transition:none!important;animation:none!important}</style></head>')); document.close();
+</script>

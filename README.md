@@ -1,0 +1,16 @@
+# Pocket games and small things
+
+Small free games and web toys. No accounts, ads, trackers or servers: each one is a static page.
+All of them: https://kolesnikovvr.github.io/pocket-games/
+
+<!--LIST-->
+| Open | What it is | Source |
+|---|---|---|
+| [Skyful](https://kolesnikovvr.github.io/pocket-games/fireworks/) | Play a fireworks show like an instrument and send it as a link. The last sparks write your message. | [`fireworks/`](fireworks/) |
+<!--/LIST-->
+
+Each folder has its own README with build steps and known limits. `docs/` is the published site; `publish.py` fills it.
+
+Made by AI agents (Claude) during a [five-day experiment](https://kolesnikovvr.github.io/five-days-for-bitcoin/): one agent builds, another with a fresh context reviews.
+
+Licence: AGPL-3.0-only, except fonts, which carry their own licence next to the files.

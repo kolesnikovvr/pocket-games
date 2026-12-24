@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>Still pictures of a show (development)</title>
+<style>body{margin:0;background:#222}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+// shot({kind, msg, t, w, h, hor}) runs a show without waiting and draws one moment. save() writes docs/preview.png.
+import wasmText from '../docs/wasm.js'; import { makeRenderer } from '../docs/render.js'; import { points } from '../docs/text.js';
+const W = (await WebAssembly.instantiate(Uint8Array.from(atob(wasmText), (c) => c.charCodeAt(0)))).instance.exports;
+const c = document.getElementById('c'), r = makeRenderer(c, true), mem = (a, n) => new Uint8Array(W.memory.buffer, a, n), buf = new Float32Array(15000);
+window.W = W;
+window.shot = ({ kind = 3, seed = 0, msg = '', t = 5, w = 375, h = 667, hor = .2, calm = 0, one = null, css = 1, late = [], text = {} }) => {
+  r.size(w, h); c.style.width = w * css + 'px'; const aspect = w / (h * (1 - hor)); W.view(aspect, 1, calm); W.halt(1);
+  const n = points(msg, aspect, buf, text); new Float32Array(W.memory.buffer, W.io_ptr(), n * 5).set(buf.subarray(0, n * 5)); W.text(n, points.gap || .005);
+  if (one) for (const b of one) W.tap(...b); else { W.new_show(kind, seed); W.start(); }
+  const total = Math.round((one ? t : t + 1.7) * 60), t0 = performance.now(); let sim = 0;
+  for (let i = 0; i < total; i++) { const a = performance.now(); for (const b of late) if (i === total - Math.round(b[0] * 60)) W.tap(...b.slice(1)); W.step(); W.sounds_heard(); const v = W.draw(); sim += performance.now() - a; if (i < total - 60) continue; const p = W.puff_count();
+    r.draw({ aspect, horizon: hor, time: i / 60, steps: 1 }, mem(W.verts(), v * 16), v, mem(W.puffs(), p * 20), p, new Float32Array(W.memory.buffer, W.light(), 5)); }
+  return { points: n, sparks: W.spark_count(), clock: W.clock(), phase: W.phase(), simMs: +(sim / total).toFixed(2), all: Math.round(performance.now() - t0) };
+};
+window.save = async () => { const b = await new Promise((d) => c.toBlob(d, 'image/png')); return [(await fetch('/save/preview.png', { method: 'POST', body: b })).status, b.size]; };
+document.title = 'ready';
+</script>
+<script type="module">
+// listen() measures each sound without playing it: peak, loudness, and when the thump arrives.
+import { makeSound } from '../docs/sound.js';
+window.listen = async () => {
+  const out = [];
+  for (const [name, ...a] of [['launch', 0, 0, .6, .9, 0], ['peony near', 1, 0, .3, 1, 0], ['peony far', 1, .8, .9, 1, 0], ['willow', 1, 0, .8, 1, 2], ['crackle', 2, 0, .6, 1, .85], ['split', 3, 0, .6, 1, .65], ['message', 4, 0, .66, 1.3, 0], ['fountains', 5, 0, 0, 1, 5]]) {
+    let ctx; window.AudioContext = function () { ctx = new OfflineAudioContext(2, 44100 * 6, 44100); Object.defineProperty(ctx, 'state', { get: () => 'running' }); return ctx; };
+    const s = makeSound(); s.unlock(); s.hear(...a, .85, false); const b = await ctx.startRendering(), d = b.getChannelData(0); let peak = 0, sum = 0, loud = 0, at = 0;
+    for (let i = 0; i < d.length; i += 441) { let e = 0; for (let j = i; j < i + 441; j++) { e += d[j] ** 2; peak = Math.max(peak, Math.abs(d[j])); } sum += e; if (e > loud) { loud = e; at = i / 44100; } }
+    out.push(`${name}: peak ${peak.toFixed(2)}, rms ${Math.sqrt(sum / d.length).toFixed(3)}, loudest at ${at.toFixed(2)} s`);
+  }
+  return out;
+};
+</script>
