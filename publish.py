@@ -7,6 +7,7 @@ SOURCE = HERE.parent / "games"
 SITE = "https://kolesnikovvr.github.io/pocket-games/"
 THINGS = json.loads((HERE / "things.json").read_text(encoding="utf-8"))
 SKIP = shutil.ignore_patterns("target", "node_modules", "docs", "__pycache__", ".git")
+PATHS = re.compile(rb"[A-Za-z]:[\\/]+Users[\\/]|/c/Users/|scratch-workspaces|kolesnikov[a-z]*@", re.I)
 PRIVATE = re.compile(rb"[A-Za-z]:[\\/]+Users[\\/]|/c/Users/|@gmail|scratch-workspaces", re.I)
 
 for name in sys.argv[1:]:
@@ -15,7 +16,9 @@ for name in sys.argv[1:]:
         shutil.rmtree(target, ignore_errors=True)
         shutil.copytree(origin, target, ignore=skip)
         for f in target.rglob("*"):
-            if f.is_file() and PRIVATE.search(f.read_bytes()):
+            # Licence texts must keep the addresses of third-party authors, so only paths count there.
+            check = PATHS if f.name in ("LICENSES.txt", "THIRD-PARTY.txt", "OFL.txt") else PRIVATE
+            if f.is_file() and check.search(f.read_bytes()):
                 sys.exit(f"private path or address in {f}")
 
 live = [n for n in THINGS if (HERE / "docs" / n / "index.html").exists()]

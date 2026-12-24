@@ -1,0 +1,36 @@
+[package]
+name = "sealed"
+version = "1.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+description = "A letter nobody can open before 1 January 2028"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tlock = "=0.0.10"
+drand-verify = "=0.6.2"
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+hkdf = "0.12"
+hmac = "0.12"
+sha2 = "0.10"
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+getrandom = "0.4"
+zeroize = "1"
+
+[dev-dependencies]
+hex = "0.4"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1
+debug = false

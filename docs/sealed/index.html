@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.drand.sh https://drand.cloudflare.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Do not open till 2028</title>
+<meta name="description" content="Write a short letter or a prediction, seal it, and get a link that nobody can open before 1 January 2028.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/sealed/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Do not open till 2028">
+<meta property="og:description" content="A sealed letter. Nobody can open it before 1 January 2028. Write one of your own.">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/sealed/">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/sealed/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efc3b8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/oranienbaum-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <filter id="wax" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceAlpha" result="shape"><feFuncA type="linear" slope="8"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="9" diffuseConstant="1.25" lighting-color="#9a162a" result="body"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+      <feSpecularLighting in="height" surfaceScale="8" specularConstant=".55" specularExponent="16" lighting-color="#ffd9cf" result="shine"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
+      <feComposite in="body" in2="shine" operator="arithmetic" k2="1" k3=".8" result="lit"/>
+      <feComposite in="lit" in2="shape" operator="in"/>
+    </filter>
+    <pattern id="lining" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#e2a53b"/>
+      <path d="M0 14q7-14 14 0t14 0M0 0q7-14 14 0t14 0M0 28q7-14 14 0t14 0" fill="none" stroke="#f6d9a0" stroke-width="3"/>
+      <path d="M0 21q7-14 14 0t14 0M0 7q7-14 14 0t14 0" fill="none" stroke="#b3541e" stroke-width="2.4"/>
+    </pattern>
+  </defs>
+</svg>
+<header>
+  <a class="tag" href="./" id="home"><span data-t="name">Do not open till 2028</span></a>
+  <button id="lang" type="button" lang="ru">Русский</button>
+</header>
+
+<main id="write">
+  <p class="lead" data-t="lead">Write a letter today. Get a link that nobody can open before 1&nbsp;January 2028.</p>
+  <form id="form" autocomplete="off" novalidate>
+    <fieldset class="kinds">
+      <legend class="hush" data-t="whom">Who is it for?</legend>
+      <label><input type="radio" name="kind" value="0" checked><span data-t="k0">Myself</span></label>
+      <label><input type="radio" name="kind" value="1"><span data-t="k1">A friend</span></label>
+      <label><input type="radio" name="kind" value="2"><span data-t="k2">Us two</span></label>
+      <label><input type="radio" name="kind" value="3"><span data-t="k3">Our team</span></label>
+    </fieldset>
+    <div class="desk">
+      <div class="behind" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#lining)"/></svg></div>
+      <div class="sheet">
+        <label for="text" id="question"></label>
+        <textarea id="text" autocomplete="off" spellcheck="false" aria-describedby="room" dir="auto"></textarea>
+        <p id="room" role="status"></p>
+        <p id="kept"></p>
+      </div>
+      <div class="pocket">
+        <svg class="folds" viewBox="0 0 340 226" preserveAspectRatio="none" aria-hidden="true"><path d="M0 226 170 96 340 226z"/><path d="M0 0 150 111M340 0 190 111" class="line"/></svg>
+        <label class="from"><span data-t="from">From</span> <input id="from" autocomplete="off" spellcheck="false" maxlength="40" dir="auto"></label>
+        <div class="close">
+          <button id="seal" type="submit"><span class="blob" aria-hidden="true"></span><b data-t="seal">Seal it</b></button>
+          <p data-t="limits"></p>
+        </div>
+      </div>
+    </div>
+  </form>
+  <p id="trouble" role="alert" hidden></p>
+</main>
+
+<main id="sealed" hidden>
+  <div class="stage" id="stage" data-step="3">
+    <div class="back" aria-hidden="true"><svg><rect width="100%" height="100%" fill="url(#lining)"/></svg></div>
+    <div class="note" aria-hidden="true"></div>
+    <svg class="front" viewBox="0 0 340 226" aria-hidden="true"><path d="M0 0 170 130 340 0V214q0 12-12 12H12q-12 0-12-12z"/><path d="M3 223 154 108q16-12 32 0L337 223" class="line"/></svg>
+    <div class="flap" aria-hidden="true">
+      <svg class="outer" viewBox="0 0 340 146"><path d="M0 0H340L186 134q-16 13-32 0z"/></svg>
+      <svg class="inner" viewBox="0 0 340 146"><path d="M0 0H340L186 134q-16 13-32 0z" fill="#17483d"/><path d="M14 0H326L182 124q-12 9-24 0z" fill="url(#lining)"/></svg>
+    </div>
+    <div class="stamp" id="stamp" aria-hidden="true"><i></i><i></i></div>
+    <p class="address"><span id="to"></span><span id="by" dir="auto"></span></p>
+  </div>
+  <div class="facts" id="facts">
+    <h1 id="headline"></h1>
+    <p id="when"></p>
+    <p id="left" role="timer"></p>
+    <p id="advice"></p>
+    <div id="opening" hidden>
+      <button id="break" class="big" type="button"></button>
+      <p id="request" data-t="request"></p>
+    </div>
+    <p id="answer" role="alert" hidden></p>
+    <div class="acts">
+      <button id="share" class="big" type="button" data-t="share">Share the link</button>
+      <button id="copy" type="button" data-t="copy">Copy the link</button>
+      <button id="file" type="button" data-t="file">Save as a file</button>
+      <button id="ics" type="button" data-t="ics">Calendar reminder</button>
+    </div>
+    <p id="manual" hidden><label><span data-t="manual"></span><input id="address" readonly></label></p>
+    <p id="early"><button id="try" class="quiet" type="button" data-t="try">Try to open it now</button></p>
+    <p><a class="again" href="./" data-t="again">Write another letter</a></p>
+  </div>
+</main>
+
+<main id="read" hidden>
+  <article class="sheet open">
+    <h1 id="dear" tabindex="-1"></h1>
+    <p id="written"></p>
+    <div id="letter" dir="auto"></div>
+    <p id="signed" dir="auto"></p>
+  </article>
+  <p id="changed" hidden data-t="changed"></p>
+  <div class="acts">
+    <button id="keep" type="button" data-t="keep">Save the letter as text</button>
+    <a class="again" href="./" data-t="reply">Write one for later</a>
+  </div>
+</main>
+
+<main id="broken" hidden>
+  <h1 id="wrong"></h1>
+  <p id="why"></p>
+  <label id="mend"><span data-t="paste">Paste the whole link here</span><textarea id="pasted" rows="4" autocomplete="off" spellcheck="false"></textarea></label>
+  <p id="still" role="alert" hidden data-t="notFound"></p>
+  <div class="acts"><button id="retry" class="big" type="button" data-t="retry">Look again</button><a class="again" href="./" data-t="freshOne">Write a new letter</a></div>
+</main>
+
+<noscript><p class="lead">This page seals letters inside your browser, so it needs JavaScript.</p></noscript>
+<footer>
+  <details>
+    <summary data-t="how">How it works, and who can see what</summary>
+    <div id="about"></div>
+  </details>
+  <p><span data-t="made">Made by AI agents (Claude).</span> <a href="https://github.com/kolesnikovvr/pocket-games/tree/main/sealed" rel="noopener" data-t="source">Source</a> · <a href="THIRD-PARTY.txt" data-t="licences">Licences</a></p>
+</footer>
+</body>
+</html>

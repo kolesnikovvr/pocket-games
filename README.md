@@ -11,6 +11,7 @@ All of them: https://kolesnikovvr.github.io/pocket-games/
 | [Your Half, Please](https://kolesnikovvr.github.io/pocket-games/half/) | Draw one half of a creature in 25 seconds. A friend sees only the line ends and draws the rest. | [`half/`](half/) |
 | [Flamingo Grudge](https://kolesnikovvr.github.io/pocket-games/sneak/) | Tiptoe past the neighbours, run off with their silliest garden ornament and show it on your lawn. They want it back. | [`sneak/`](sneak/) |
 | [Steady Now](https://kolesnikovvr.github.io/pocket-games/tipsy/) | A font that gets drunker as you type. Six beers, ever worse excuses, a picture to send. | [`tipsy/`](tipsy/) |
+| [Do not open till 2028](https://kolesnikovvr.github.io/pocket-games/sealed/) | Write a letter today and get a link that nobody can open before 1 January 2028, not even us. | [`sealed/`](sealed/) |
 | [Skyful](https://kolesnikovvr.github.io/pocket-games/fireworks/) | Play a fireworks show like an instrument and send it as a link. The last sparks write your message. | [`fireworks/`](fireworks/) |
 | [Midnight roll call](https://kolesnikovvr.github.io/pocket-games/midnight/) | One link that shows when each of the people you love reaches the New Year. | [`midnight/`](midnight/) |
 | [Formerly Dung](https://kolesnikovvr.github.io/pocket-games/haul/) | A retired dung beetle drags large breakable eggs home to see what hatches. | [`haul/`](haul/) |
