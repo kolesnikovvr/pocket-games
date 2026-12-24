@@ -10,6 +10,7 @@ All of them: https://kolesnikovvr.github.io/pocket-games/
 | [Midnight roll call](https://kolesnikovvr.github.io/pocket-games/midnight/) | One link that shows when each of the people you love reaches the New Year. | [`midnight/`](midnight/) |
 | [Pocket 2027](https://kolesnikovvr.github.io/pocket-games/pocket/) | One printed sheet that folds into an 8-page calendar with your birthdays in it. | [`pocket/`](pocket/) |
 | [Formerly Dung](https://kolesnikovvr.github.io/pocket-games/haul/) | A retired dung beetle drags large breakable eggs home to see what hatches. | [`haul/`](haul/) |
+| [Gale Force Laundry](https://kolesnikovvr.github.io/pocket-games/combo/) | Hang the washing in the right order and let the wind multiply it. A short roguelike with a daily wash. | [`combo/`](combo/) |
 <!--/LIST-->
 
 Each folder has its own README with build steps and known limits. `docs/` is the published site; `publish.py` fills it.

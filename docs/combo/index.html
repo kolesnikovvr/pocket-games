@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3abbaa">
+<title>Gale Force Laundry: hang the washing, let it blow</title>
+<meta name="description" content="Hang the washing in the right order and let the wind run along the line. Every flap scores, odd helpers multiply each other, and a small breeze becomes a gale. Eight days, about ten minutes.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/combo/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/combo/">
+<meta property="og:title" content="Gale Force Laundry">
+<meta property="og:description" content="Hang the washing in the right order, let it blow, and watch a small breeze become a gale. A new wash every day.">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/combo/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Socks, shirts and towels blowing on a washing line in front of turquoise sun rays, with a huge score above them">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<h1 class="away">Gale Force Laundry</h1>
+<canvas id="yard" tabindex="0" role="application" aria-label="Washing line and basket. Arrow keys choose a garment, Enter hangs it or takes it down, Shift with an arrow moves it along the line."></canvas>
+<div id="game">
+  <header>
+    <p id="day"></p>
+    <button id="sound" class="round" type="button"></button>
+    <button id="menu" class="round" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <div id="tally"></div>
+  <div id="sill" aria-label="Your helpers"></div>
+  <div id="scene"></div>
+  <p id="note"></p>
+  <div id="basket"></div>
+  <footer>
+    <button id="swap" type="button"><b>Swap the rest</b><small></small></button>
+    <button id="blow" type="button"><b></b><small></small></button>
+  </footer>
+</div>
+<p id="live" class="away" aria-live="polite"></p>
+<dialog id="panel"><div id="inside"></div></dialog>
+<noscript><p class="stop">This game needs JavaScript and WebAssembly. Nothing is sent anywhere.</p></noscript>
+</body>
+</html>

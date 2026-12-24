@@ -1,6 +1,22 @@
 {
-  "fireworks": ["Skyful", "Play a fireworks show like an instrument and send it as a link. The last sparks write your message."],
-  "midnight": ["Midnight roll call", "One link that shows when each of the people you love reaches the New Year."],
-  "pocket": ["Pocket 2027", "One printed sheet that folds into an 8-page calendar with your birthdays in it."],
-  "haul": ["Formerly Dung", "A retired dung beetle drags large breakable eggs home to see what hatches."]
+  "fireworks": [
+    "Skyful",
+    "Play a fireworks show like an instrument and send it as a link. The last sparks write your message."
+  ],
+  "midnight": [
+    "Midnight roll call",
+    "One link that shows when each of the people you love reaches the New Year."
+  ],
+  "pocket": [
+    "Pocket 2027",
+    "One printed sheet that folds into an 8-page calendar with your birthdays in it."
+  ],
+  "haul": [
+    "Formerly Dung",
+    "A retired dung beetle drags large breakable eggs home to see what hatches."
+  ],
+  "combo": [
+    "Gale Force Laundry",
+    "Hang the washing in the right order and let the wind multiply it. A short roguelike with a daily wash."
+  ]
 }
