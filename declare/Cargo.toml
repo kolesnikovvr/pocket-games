@@ -1,0 +1,25 @@
+[package]
+name = "declare-check"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "Shows what is easy to miss in an AI skill, plugin or rules file before you install it"
+publish = false
+
+[lib]
+name = "declare_check"
+
+[[bin]]
+name = "declare-check"
+path = "src/main.rs"
+
+[dependencies]
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
+regex-lite = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

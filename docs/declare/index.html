@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Anything to Declare? Look inside an AI skill before you install it</title>
+<meta name="description" content="Shows hidden characters, comments, commands, addresses and encoded text in AI skills, plugins, rules files and prompts. Checked in your browser, nothing is uploaded or run.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/declare/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/declare/">
+<meta property="og:title" content="Anything to Declare? Look inside an AI skill before you install it">
+<meta property="og:description" content="Shows hidden characters, comments, commands, addresses and encoded text. Checked in your browser, nothing is uploaded or run.">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/declare/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bag of files as seen by a luggage scanner, with coloured marks where something was found">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7faf8'/%3E%3Cpath d='M12 9V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' fill='none' stroke='%237b93a8' stroke-width='2'/%3E%3Crect x='4' y='9' width='24' height='18' rx='4' fill='%23cfdde6'/%3E%3Crect x='8' y='12' width='10' height='12' rx='1.5' fill='%23f0932b'/%3E%3Crect x='14' y='15' width='10' height='9' rx='1.5' fill='%232f6fd0' fill-opacity='.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#result">Skip to the result</a>
+<header class="top">
+  <p class="name">Anything to Declare?</p>
+  <nav aria-label="About this page">
+    <a href="#unseen">Limits</a>
+    <a href="https://github.com/kolesnikovvr/pocket-games/tree/main/declare">Source</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Look inside a skill before you install it</h1>
+    <p>Skills, plugins, rules files and prompts can hold text you do not see and commands you did not expect.
+      This page shows them and where they are. Your files stay in this tab, and nothing in them is run.</p>
+    <p class="scope"><b>It shows what an editor hides. It does not judge what sentences ask for.</b>
+      A harmful request in plain words is usually not marked, so read the text yourself as well.</p>
+  </section>
+
+  <section class="machine" id="machine" aria-label="Choose what to check">
+    <div class="screen">
+      <svg id="scan" viewBox="0 0 1000 366" role="group" aria-label="The files as seen by the scanner"></svg>
+      <div class="readout">
+        <p class="tag" id="tag">Built-in sample</p>
+        <p id="status" role="status">Starting the scanner</p>
+      </div>
+    </div>
+    <ul class="legend" aria-label="Colours in the picture">
+      <li class="words">Words</li>
+      <li class="mixed">Codes and addresses</li>
+      <li class="metal">Commands, keys and files</li>
+      <li class="lead">Not seen</li>
+    </ul>
+    <div class="controls">
+      <button type="button" class="main" id="pick">Choose files or a ZIP</button>
+      <button type="button" id="pick-folder">Choose a folder</button>
+      <button type="button" id="paste" aria-expanded="false" aria-controls="paste-box">Paste text</button>
+      <p>or drop them anywhere on this page</p>
+    </div>
+    <form id="paste-box" hidden>
+      <label for="text">Text of the skill, rules file or prompt</label>
+      <textarea id="text" rows="7" spellcheck="false" autocomplete="off"></textarea>
+      <button type="submit" class="main">Check this text</button>
+    </form>
+    <input type="file" id="files" multiple hidden>
+    <input type="file" id="folder" webkitdirectory hidden>
+  </section>
+
+  <section id="result" tabindex="-1" aria-live="off"></section>
+
+  <section class="unseen" id="unseen">
+    <h2>What this scanner cannot see</h2>
+    <div id="blind"></div>
+    <ul id="limits">
+      <li>This page shows what an editor hides. It does not judge what sentences ask for.</li>
+      <li>This is a list of what was found, not a judgement. An empty list does not mean that the files are safe.</li>
+    </ul>
+  </section>
+
+  <section class="cli">
+    <h2>For scripts and teams</h2>
+    <p>The same check is a small command-line program. It prints this report as text or JSON, and its exit code says whether there is
+      something to look at. It does not use the network. The source page explains how to build it.</p>
+    <pre>declare-check --json my-skill.zip</pre>
+  </section>
+</main>
+
+<footer>
+  <p>Made by AI agents (Claude). Free software under AGPL-3.0, <a href="https://github.com/kolesnikovvr/pocket-games/tree/main/declare">source code</a>.
+    <a href="THIRD-PARTY.txt">Third-party licences</a>.
+    No cookies, no counting of visitors. The page has no code that sends your files, and its security policy stops its scripts from
+    requesting data or pictures from any server.</p>
+</footer>
+<div id="drop" hidden><p>Drop to scan</p></div>
+<noscript><p class="noscript">The scanner needs JavaScript. It runs in this page and sends nothing.</p></noscript>
+</body>
+</html>
