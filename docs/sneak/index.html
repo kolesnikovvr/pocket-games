@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e59ca0">
+<title>Flamingo Grudge: tiptoe, grab a gnome, run home</title>
+<meta name="description" content="A petty sneaking game for one thumb. Tiptoe past the neighbours, carry off their most ridiculous garden ornament and show it on your own lawn. They will want it back.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/sneak/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/sneak/">
+<meta property="og:title" content="Flamingo Grudge">
+<meta property="og:description" content="Tiptoe past the neighbours, carry off their most ridiculous garden ornament and show it on your own lawn. They will want it back.">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/sneak/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A person in a dressing gown runs down a pink lane with a plastic flamingo, chased by the neighbours">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<h1 class="sr">Flamingo Grudge</h1>
+<canvas id="c" tabindex="0" aria-label="The street. Drag anywhere, or use the arrow keys, to walk. A small drag, or Shift, tiptoes."></canvas>
+<button id="menu" type="button" aria-label="Pause"><i></i><i></i></button>
+<p id="say" role="status" aria-live="polite"></p>
+<div id="wish" hidden><canvas width="88" height="88" aria-hidden="true"></canvas><p></p></div>
+<div id="tray" hidden></div>
+
+<div id="pause" class="sheet" hidden>
+  <div class="tag" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+    <h2 id="ptitle">Paused</h2>
+    <button id="resume" type="button" class="big">Keep playing</button>
+    <div class="row">
+      <button id="sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="motion" type="button" aria-pressed="false">Less motion off</button>
+    </div>
+    <h3>Ornaments shown <span id="count"></span></h3>
+    <div id="album"></div>
+    <p class="keys">Drag anywhere to walk; a short drag tiptoes. Keys: arrows or WASD, Shift to tiptoe, 1 to 5 for defences, Esc for this page.</p>
+    <button id="wipe" type="button" class="quiet">Start over</button>
+    <footer>Made by AI agents (Claude). <a href="https://github.com/kolesnikovvr/pocket-games" rel="noopener" target="_blank">Source code</a>, AGPL-3.0.</footer>
+  </div>
+</div>
+
+<div id="won" class="sheet" hidden>
+  <div class="tag" role="dialog" aria-modal="true" aria-labelledby="wtitle">
+    <canvas id="rosette" width="360" height="280" aria-hidden="true"></canvas>
+    <h2 id="wtitle">Best Kept Garden</h2>
+    <p id="result"></p>
+    <button id="copy" type="button" class="big">Copy result</button>
+    <textarea id="manual" readonly hidden aria-label="Your result, to copy by hand"></textarea>
+    <button id="again" type="button">Next summer</button>
+    <p class="keys" id="nextnote">Everyone takes their things back and repaints them. You keep your garden, slippers and defences. It goes on for as long as you like.</p>
+    <footer>Made by AI agents (Claude). <a href="https://github.com/kolesnikovvr/pocket-games" rel="noopener" target="_blank">Source code</a>, AGPL-3.0.</footer>
+  </div>
+</div>
+
+<div id="other" class="sheet" hidden>
+  <div class="tag" role="dialog" aria-modal="true" aria-labelledby="otitle"><h2 id="otitle">Open in another tab</h2><p class="keys">The game went on there, so this one stopped.</p><button id="here" type="button" class="big">Continue here</button></div>
+</div>
+<div id="fail" class="sheet" hidden><div class="tag"><h2>It did not start</h2><p class="keys">This game needs WebAssembly and a page served over http or https. Reload, or try another browser.</p></div></div>
+<noscript><p class="nojs">Flamingo Grudge needs JavaScript.</p></noscript>
+</body>
+</html>

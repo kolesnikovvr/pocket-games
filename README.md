@@ -8,6 +8,7 @@ All of them: https://kolesnikovvr.github.io/pocket-games/
 |---|---|---|
 | [Act Like Wallpaper](https://kolesnikovvr.github.io/pocket-games/hide/) | Paint yourself to match the wall before the inspector looks. 24 rooms and a daily wall. | [`hide/`](hide/) |
 | [Your Half, Please](https://kolesnikovvr.github.io/pocket-games/half/) | Draw one half of a creature in 25 seconds. A friend sees only the line ends and draws the rest. | [`half/`](half/) |
+| [Flamingo Grudge](https://kolesnikovvr.github.io/pocket-games/sneak/) | Tiptoe past the neighbours, run off with their silliest garden ornament and show it on your lawn. They want it back. | [`sneak/`](sneak/) |
 | [Skyful](https://kolesnikovvr.github.io/pocket-games/fireworks/) | Play a fireworks show like an instrument and send it as a link. The last sparks write your message. | [`fireworks/`](fireworks/) |
 | [Midnight roll call](https://kolesnikovvr.github.io/pocket-games/midnight/) | One link that shows when each of the people you love reaches the New Year. | [`midnight/`](midnight/) |
 | [Formerly Dung](https://kolesnikovvr.github.io/pocket-games/haul/) | A retired dung beetle drags large breakable eggs home to see what hatches. | [`haul/`](haul/) |
