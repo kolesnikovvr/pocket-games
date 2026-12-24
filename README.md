@@ -7,6 +7,7 @@ All of them: https://kolesnikovvr.github.io/pocket-games/
 | Open | What it is | Source |
 |---|---|---|
 | [Skyful](https://kolesnikovvr.github.io/pocket-games/fireworks/) | Play a fireworks show like an instrument and send it as a link. The last sparks write your message. | [`fireworks/`](fireworks/) |
+| [Midnight roll call](https://kolesnikovvr.github.io/pocket-games/midnight/) | One link that shows when each of the people you love reaches the New Year. | [`midnight/`](midnight/) |
 <!--/LIST-->
 
 Each folder has its own README with build steps and known limits. `docs/` is the published site; `publish.py` fills it.
