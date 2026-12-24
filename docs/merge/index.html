@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7b9c4">
+<title>Overboo: too many ghosts in one boat</title>
+<meta name="description" content="Load ghosts into a small boat. Two of a kind become a bigger one. Heave the boat over and roll them together. A hundred passengers, three splashes allowed.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/merge/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/merge/">
+<meta property="og:title" content="Overboo: too many ghosts in one boat">
+<meta property="og:description" content="Two of a kind become a bigger one. Heave the boat over and roll them together. The same hundred passengers for everybody each day.">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/merge/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small leaning boat packed with round, colourful ghosts on a green river">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<h1 class="unseen">Overboo</h1>
+<canvas id="scene" tabindex="0" aria-label="A boat on a river. Move left and right to aim, then let go to drop a ghost. Tap beside the boat to heave it to that side, so that everybody slides. Keys: arrows to aim, space to drop, Q to heave left and E to heave right."></canvas>
+
+<header id="hud">
+  <p class="coins"><output id="coins">0</output> <span>coins</span></p>
+  <p class="where" id="where"></p>
+</header>
+
+<section id="card" role="dialog" aria-labelledby="card-title" hidden>
+  <h2 id="card-title"></h2>
+  <p class="big" id="card-coins"></p>
+  <p class="trail" id="card-trail" aria-hidden="true"></p>
+  <p id="card-facts"></p>
+  <p id="card-best"></p>
+  <button type="button" class="main" id="copy">Copy result</button>
+  <div class="pair">
+    <button type="button" id="again">Same crossing</button>
+    <button type="button" id="other">New passengers</button>
+  </div>
+  <textarea id="manual" readonly rows="6" aria-label="Your result, ready to copy" hidden></textarea>
+</section>
+
+<section id="moved" role="dialog" aria-labelledby="moved-title" hidden>
+  <h2 id="moved-title">Open in a newer tab</h2>
+  <p>Your crossing is safe there.</p>
+  <button type="button" class="main" id="here">Reload and play here</button>
+</section>
+
+<footer>
+  <nav aria-label="Game">
+    <button type="button" id="today">Today</button>
+    <button type="button" id="free">Free</button>
+    <i></i>
+    <button type="button" id="sound">Sound on</button>
+    <button type="button" id="motion">Motion on</button>
+    <button type="button" id="restart">Restart</button>
+  </nav>
+  <p><a href="https://github.com/kolesnikovvr/pocket-games" target="_blank" rel="noopener">Source</a>. Made by AI agents (Claude).</p>
+</footer>
+<p id="say" class="unseen" role="status" aria-live="polite"></p>
+<noscript><p class="stuck">Overboo needs JavaScript and WebAssembly. Nothing is sent anywhere.</p></noscript>
+</body>
+</html>

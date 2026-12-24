@@ -1,0 +1,20 @@
+[package]
+name = "overboo"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "A drop-and-merge game in a boat that leans under its passengers"
+
+[lib]
+name = "overboo"
+
+[[bin]]
+name = "bot"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

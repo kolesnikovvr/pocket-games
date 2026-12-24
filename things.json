@@ -18,5 +18,9 @@
   "combo": [
     "Gale Force Laundry",
     "Hang the washing in the right order and let the wind multiply it. A short roguelike with a daily wash."
+  ],
+  "merge": [
+    "Overboo",
+    "Load ghosts into a small boat. Equal ones merge, and when the ferryman leaps on the rim, everybody slides."
   ]
 }
