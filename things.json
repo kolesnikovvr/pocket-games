@@ -1,4 +1,12 @@
 {
+  "hide": [
+    "Act Like Wallpaper",
+    "Paint yourself to match the wall before the inspector looks. 24 rooms and a daily wall."
+  ],
+  "half": [
+    "Your Half, Please",
+    "Draw one half of a creature in 25 seconds. A friend sees only the line ends and draws the rest."
+  ],
   "fireworks": [
     "Skyful",
     "Play a fireworks show like an instrument and send it as a link. The last sparks write your message."
@@ -6,10 +14,6 @@
   "midnight": [
     "Midnight roll call",
     "One link that shows when each of the people you love reaches the New Year."
-  ],
-  "pocket": [
-    "Pocket 2027",
-    "One printed sheet that folds into an 8-page calendar with your birthdays in it."
   ],
   "haul": [
     "Formerly Dung",
@@ -23,8 +27,8 @@
     "Overboo",
     "Load ghosts into a small boat. Equal ones merge, and when the ferryman leaps on the rim, everybody slides."
   ],
-  "half": [
-    "Your Half, Please",
-    "Draw one half of a creature in 25 seconds. A friend sees only the line ends and draws the rest."
+  "pocket": [
+    "Pocket 2027",
+    "One printed sheet that folds into an 8-page calendar with your birthdays in it."
   ]
 }

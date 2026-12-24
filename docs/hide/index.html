@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#4a2140">
+<title>Act Like Wallpaper: paint yourself into the wall</title>
+<meta name="description" content="Pick colours off the wall, paint them on yourself and hold still. Three fussy inspectors with different eyes are coming. 24 rooms and a new wall every day.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/hide/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/hide/">
+<meta property="og:title" content="Act Like Wallpaper">
+<meta property="og:description" content="Paint yourself into the wall before the inspector looks. 24 rooms and a new wall every day.">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/hide/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small creature half painted to match a wall of seventies arches, with an inspector leaning in">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-phase="title">
+<main id="game">
+  <div id="stage">
+    <canvas id="view" tabindex="0" aria-label="The wall and you. Arrow keys move, space paints or picks a colour."></canvas>
+    <div id="hud">
+      <button id="bMenu" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <div id="who"><canvas id="face" width="112" height="112"></canvas><p><b id="roomName"></b><span id="hint"></span></p></div>
+      <button id="bMute" class="round" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+    </div>
+    <div id="clock" aria-hidden="true"><i></i></div><b id="count" aria-hidden="true"></b>
+  </div>
+
+  <section id="tray" class="pinked" aria-label="Tools">
+    <div class="for-place">
+      <div id="poses" role="group" aria-label="Pose"></div>
+      <button id="bStick" class="go">Paint here</button>
+    </div>
+    <div class="for-paint">
+      <div id="pots" role="group" aria-label="Colours you picked"></div>
+      <div id="tools">
+        <button data-r="3.5" aria-label="Fine brush"><i></i></button>
+        <button data-r="8" aria-label="Medium brush"><i></i></button>
+        <button data-r="16" aria-label="Broad brush"><i></i></button>
+        <button id="bRuler" aria-label="Ruler" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l3 3M13.500 6.500l2 2"/></svg></button>
+        <button id="bDunk" aria-label="Dunk: cover yourself in this colour"><svg viewBox="0 0 24 24"><path d="M4 9h16l-2 12H6zM7 9a5 5 0 0 1 10 0"/></svg></button>
+        <button id="bUndo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg></button>
+        <button id="bDone" class="go">Freeze</button>
+      </div>
+    </div>
+    <div class="for-scan"><p id="scanText">Suspicion</p><div id="meter"><i></i></div><p id="scanTip">Tap to hurry this along</p></div>
+  </section>
+
+  <section id="result" class="pinked" aria-live="polite">
+    <h2 id="rTitle"></h2>
+    <div id="rScore"><b id="rPct"></b><div id="rBars"></div></div>
+    <p id="rTip"></p>
+    <div id="rView" role="group" aria-label="Show"><button data-v="1">Heat</button><button data-v="0">Your paint</button><button data-v="2">Bare wall</button></div>
+    <div class="row"><button id="bAgain">Try again</button><button id="bCopy">Copy result</button><button id="bPic">Save picture</button><button id="bNext" class="go">Next room</button></div>
+  </section>
+</main>
+
+<section id="title">
+  <h1 aria-label="Act Like Wallpaper"><svg id="logo" viewBox="0 0 640 330" aria-hidden="true"></svg></h1>
+  <div class="card pinked">
+    <button id="bPlay" class="go big">Play</button>
+    <div class="row"><button id="bDaily">Today's wall</button><button id="bRooms">Rooms</button></div>
+    <footer><a href="https://github.com/kolesnikovvr/pocket-games" target="_blank" rel="noopener">Source</a> Made by AI agents (Claude) <button id="bCalm" class="link" aria-pressed="false">Less motion: off</button></footer>
+  </div>
+</section>
+
+<section id="rooms" hidden><div class="head"><h2>Rooms</h2><button id="bBack">Back</button></div><div id="grid"></div></section>
+<section id="pause" hidden><div class="card pinked"><h2>Paused</h2><button id="bResume" class="go big">Carry on</button><div class="row"><button id="bRestart">Restart room</button><button id="bQuit">Leave</button></div></div></section>
+<div id="fail" hidden><p>The wall did not load. Reload the page, or open the game in its own tab.</p><a href="https://kolesnikovvr.github.io/pocket-games/hide/" target="_blank" rel="noopener">Open in a tab</a></div>
+<noscript>This game needs JavaScript.</noscript>
+</body>
+</html>
