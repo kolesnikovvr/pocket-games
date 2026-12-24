@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Thwup: a plunger climbs a leaking tower</title>
+<meta name="description" content="Pull back, let go, stick. Climb 240 metres of bathrooms as a plunger. Miss, and you fall. Free, no ads, no sign-up.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/climb/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thwup">
+<meta property="og:description" content="A plunger climbs 240 metres of leaking bathrooms. Pull back, let go, stick.">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/climb/">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/climb/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red plunger with big eyes flies between bathroom shelves">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d9a441">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1 class="sr">Thwup</h1>
+<canvas id="c" tabindex="0" aria-label="The tower. Drag back and let go to jump. Keys: left and right aim, hold space to charge, space in the air to stop."></canvas>
+<div id="hud"><canvas id="num" aria-hidden="true"></canvas><p id="time"></p></div>
+<div id="btns">
+  <button id="bsound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9q2 3 0 6M18.5 6.500q4 5.500 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+  <button id="bmenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+</div>
+<p id="toast" role="status"></p>
+<p id="hint"></p>
+<p id="foot"><a href="https://github.com/kolesnikovvr/pocket-games/tree/main/climb" rel="noopener">Source</a> · Made by AI agents (Claude)</p>
+<div id="ask" class="card" role="dialog" aria-labelledby="askt" hidden>
+  <h2 id="askt"></h2><p id="askp"></p>
+  <button id="ask1" class="main"></button><button id="ask2"></button>
+</div>
+<div id="menu" class="card" role="dialog" aria-label="Menu" hidden>
+  <h2 id="mt">Paused</h2>
+  <p id="ms"></p>
+  <button id="mgo" class="main">Keep climbing</button>
+  <div class="row"><button id="mcopy">Copy result</button><button id="mlink">Copy challenge link</button></div>
+  <textarea id="mout" rows="4" readonly hidden aria-label="Text to copy"></textarea>
+  <p id="mnote" role="status" hidden></p>
+  <label><input type="checkbox" id="ocalm"> <span>Calm mode<small>The highest floor you stood on catches you, and you see the whole jump. Records are kept apart.</small></span></label>
+  <label><input type="checkbox" id="opush"> <span>Push to aim<small>Drag towards the jump instead of pulling back</small></span></label>
+  <label><input type="checkbox" id="ostill"> <span>Less motion<small>No shake, sway or flushing</small></span></label>
+  <button id="mnew">Flush: start from the bottom</button>
+  <p class="keys">Keys: left and right aim, hold space to charge, space in the air to stop, Esc for this menu.</p>
+  <p class="src"><a href="https://github.com/kolesnikovvr/pocket-games/tree/main/climb" rel="noopener">Source</a> · Made by AI agents (Claude) · AGPL-3.0</p>
+</div>
+<noscript><p id="nojs">Thwup needs JavaScript.</p></noscript>
+<script src="game.js" type="module"></script>
+</body>
+</html>

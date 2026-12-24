@@ -7,6 +7,7 @@ All of them: https://kolesnikovvr.github.io/pocket-games/
 | Open | What it is | Source |
 |---|---|---|
 | [Act Like Wallpaper](https://kolesnikovvr.github.io/pocket-games/hide/) | Paint yourself to match the wall before the inspector looks. 24 rooms and a daily wall. | [`hide/`](hide/) |
+| [Thwup](https://kolesnikovvr.github.io/pocket-games/climb/) | A plunger climbs 240 metres of leaking bathrooms. Pull back, let go, stick. Or fall. | [`climb/`](climb/) |
 | [Your Half, Please](https://kolesnikovvr.github.io/pocket-games/half/) | Draw one half of a creature in 25 seconds. A friend sees only the line ends and draws the rest. | [`half/`](half/) |
 | [Flamingo Grudge](https://kolesnikovvr.github.io/pocket-games/sneak/) | Tiptoe past the neighbours, run off with their silliest garden ornament and show it on your lawn. They want it back. | [`sneak/`](sneak/) |
 | [Steady Now](https://kolesnikovvr.github.io/pocket-games/tipsy/) | A font that gets drunker as you type. Six beers, ever worse excuses, a picture to send. | [`tipsy/`](tipsy/) |
