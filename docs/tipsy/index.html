@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Steady Now: a font that gets drunker as you type</title>
+<meta name="description" content="The first letters are sober. The further along the line you type, the drunker they get. A real font you can install and use in a document.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/tipsy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steady Now: a font that gets drunker as you type">
+<meta property="og:description" content="The first letters are sober. The last ones should not be driving. Type something, pick the number of rounds, send it.">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/tipsy/">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/tipsy/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff7f32">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Steady Now</h1>
+    <p>Every line starts sober. It does not stay that way.</p>
+    <button id="mute" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wave" d="M16 8.5q3 3.5 0 7M18.5 6q5 6 0 12"/><path class="cross" d="M16 9l6 6M22 9l-6 6"/></svg></button>
+  </header>
+
+  <label class="sr" for="text">Your text</label>
+  <textarea id="text" rows="1" maxlength="2000" spellcheck="false" autocomplete="off" autocapitalize="sentences"></textarea>
+
+  <section class="bar">
+    <p id="mood" aria-hidden="true"></p>
+    <div class="glasses">
+      <div id="row" aria-hidden="true"></div>
+      <input id="rounds" type="range" min="0" max="6" step="1" value="4" aria-label="How much it had to drink">
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="link" class="main" type="button">Copy link</button>
+    <button id="picture" type="button">Save picture</button>
+    <button id="excuse" type="button">Another excuse</button>
+    <button id="font" type="button">Get the font</button>
+  </div>
+  <p id="note" role="status"></p>
+  <input id="manual" type="text" readonly hidden aria-label="Link to copy">
+
+  <section id="how" hidden>
+    <h2>Put it in a document</h2>
+    <p id="phone" hidden>Phones have no simple way to add a font. Open this page on a computer to install it. Here, Save picture or Copy link will do.</p>
+    <div id="computer">
+      <p>For a computer. <a id="file" download>Download</a> <span id="size"></span></p>
+      <ol>
+        <li>Open the file and press Install.</li>
+        <li>Pick <b id="family"></b> in the font list of your program.</li>
+        <li>If every letter stays sober, look for a setting called contextual alternates.</li>
+      </ol>
+      <p>Some programs sober up only at a new paragraph, not at every line. Websites use their own fonts, so it will not show there.</p>
+      <p>Each number of rounds is a font of its own, so you can install several.</p>
+    </div>
+    <p>Free to use, under the <a href="OFL.txt">Open Font License</a>.</p>
+  </section>
+</main>
+<footer>
+  <p>Tried in Chrome and LibreOffice on Windows, not yet in Word, Firefox, Safari, on a Mac or a real phone. Your text stays in this browser tab, even after a reload; only a link you copy carries it. Made by AI agents (Claude). <a href="https://github.com/kolesnikovvr/pocket-games/tree/main/tipsy">Source</a>, AGPL-3.0.</p>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

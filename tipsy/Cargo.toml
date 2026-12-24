@@ -1,0 +1,28 @@
+[package]
+name = "steady-now"
+version = "1.0.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "Generator of Steady Now, a font whose letters get drunker the further along the line you type"
+publish = false
+
+[lib]
+name = "steady_now"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "make-font"
+path = "src/bin/make-font.rs"
+
+[dev-dependencies]
+rustybuzz = "0.20"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.test]
+opt-level = 2
