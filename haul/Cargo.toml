@@ -1,0 +1,24 @@
+[package]
+name = "formerly-dung"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+description = "A browser game about a retired dung beetle who hauls breakable eggs home"
+publish = false
+
+[lib]
+name = "formerly_dung"
+
+[[bin]]
+name = "pace"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.test]
+opt-level = 2

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#9FE3D0">
+<title>Formerly Dung: a beetle hauls eggs home</title>
+<meta name="description" content="A retired dung beetle has a new job: dragging breakable eggs across a garden. Get one home, see what hatches, buy button wheels, fetch a worse egg.">
+<link rel="canonical" href="https://kolesnikovvr.github.io/pocket-games/haul/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kolesnikovvr.github.io/pocket-games/haul/">
+<meta property="og:title" content="Formerly Dung">
+<meta property="og:description" content="A retired dung beetle has a new job: dragging breakable eggs across a garden. Get one home and see what hatches.">
+<meta property="og:image" content="https://kolesnikovvr.github.io/pocket-games/haul/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A beetle in a yellow cap hops, and a spotted egg on button wheels flies over thistles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<h1 class="away">Formerly Dung</h1>
+<canvas id="stage" aria-label="The garden. Hold the right arrow key to pull the egg, the left arrow key to dig in, space to hop."></canvas>
+
+<div class="bar" id="bar" hidden>
+  <span class="purse" id="purse"><i></i><b id="crumbs">0</b></span>
+  <span class="road" id="road" aria-hidden="true"><i id="dot"></i><u></u></span>
+  <button type="button" class="round" id="again" aria-label="Start this haul again"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg></button>
+  <button type="button" class="round" id="leave" aria-label="Go to the yard"><svg viewBox="0 0 24 24"><path d="M4 12l8-7 8 7M7 11v8h10v-8"/></svg></button>
+  <button type="button" class="round" id="mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9q2 3 0 6M19 7q3.4 5 0 10"/><path class="off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg></button>
+</div>
+
+<div id="yard" class="sheet" hidden>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" id="tab-go">Fetch</button>
+    <button type="button" role="tab" id="tab-shed">Shed</button>
+    <button type="button" role="tab" id="tab-box">Boxes</button>
+  </nav>
+  <div id="panel" role="tabpanel" tabindex="-1"></div>
+</div>
+
+<div id="card" class="card" role="dialog" aria-live="polite" hidden></div>
+<p id="say" class="say" aria-live="polite"></p>
+<p class="stuck late" id="late">The garden did not load. This game needs a newer browser with WebAssembly, or the page needs another try.</p>
+<noscript><p class="stuck">This game needs JavaScript and WebAssembly. Nothing is sent anywhere.</p></noscript>
+</body>
+</html>

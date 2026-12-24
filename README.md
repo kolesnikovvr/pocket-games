@@ -9,6 +9,7 @@ All of them: https://kolesnikovvr.github.io/pocket-games/
 | [Skyful](https://kolesnikovvr.github.io/pocket-games/fireworks/) | Play a fireworks show like an instrument and send it as a link. The last sparks write your message. | [`fireworks/`](fireworks/) |
 | [Midnight roll call](https://kolesnikovvr.github.io/pocket-games/midnight/) | One link that shows when each of the people you love reaches the New Year. | [`midnight/`](midnight/) |
 | [Pocket 2027](https://kolesnikovvr.github.io/pocket-games/pocket/) | One printed sheet that folds into an 8-page calendar with your birthdays in it. | [`pocket/`](pocket/) |
+| [Formerly Dung](https://kolesnikovvr.github.io/pocket-games/haul/) | A retired dung beetle drags large breakable eggs home to see what hatches. | [`haul/`](haul/) |
 <!--/LIST-->
 
 Each folder has its own README with build steps and known limits. `docs/` is the published site; `publish.py` fills it.
